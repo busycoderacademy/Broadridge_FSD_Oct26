@@ -570,7 +570,7 @@ create new project with: eureka server, actuator
 http://localhost:8070/
 
 check
-http://localhost:8070/eureka/app
+http://localhost:8070/eureka/apps
 
 3. application.yml configuration for eureka server
 --------------------------
@@ -704,6 +704,29 @@ Note:
 Step 4: Let we apply ex handling to openFeign:
 --------------------------------------------
 
+step 0: do proper ex handling in all services
+-------------------------------------------------
+public class ResourceNotFoundException extends RuntimeException {
+    public ResourceNotFoundException(String message) {
+        super(message);
+    }
+}
+
+
+
+@RestControllerAdvice
+public class ExHandlerController {
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<String> handle404(ResourceNotFoundException ex){
+        return  ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
+    }
+}
+
+
+
+
+
 what happen if loan not found ex is thrown from the loans service but we get 500 how to handle
 
  1.1: Create ErrorDecoder encoder
@@ -773,6 +796,9 @@ Choose : lombok,config server(dont choose from spring boot 4 starter),actuator
 apply 
 -----
 @EnableConfigServer to the bootstrap class
+-------------------------------------
+
+
 
 application.yml
 ----------------
@@ -952,8 +978,6 @@ configuration.yml
 server:
   port: 8072
 spring:
-  config:
-    import: optional:configserver:http://localhost:8071
   application:
     name: gatewayserver
 
@@ -978,10 +1002,11 @@ management:
       enabled: true
   endpoint:
     gateway:
-      enabled: true
+      access: read-only
     health:
       probes:
         enabled: true
+
 
 
 
