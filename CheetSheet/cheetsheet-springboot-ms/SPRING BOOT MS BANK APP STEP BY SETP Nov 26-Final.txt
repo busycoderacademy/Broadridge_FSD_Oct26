@@ -934,6 +934,10 @@ spring:
 Java configuration give more flexiblity to define routes:
 ---------------------------------------------------
 
+http://localhost:8080/api/fetchall
+http://localhost:8072/busycoder/accounts/api/fetchall
+
+
 @Bean
     public RouteLocator busycoderRouteConfig(RouteLocatorBuilder routeLocatorBuilder) {
         return routeLocatorBuilder.routes()
