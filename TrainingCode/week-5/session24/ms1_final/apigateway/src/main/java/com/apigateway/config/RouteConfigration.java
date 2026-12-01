@@ -16,17 +16,26 @@ public class RouteConfigration {
         return routeLocatorBuilder.routes()
                 .route(p -> p
                         .path("/busycoder/accounts/**")
-                        .filters( f -> f.rewritePath("/busycoder/accounts/(?<segment>.*)","/${segment}")
-                                .addResponseHeader("X-Response-Time", LocalDateTime.now().toString()))
+                        .filters( f -> f.rewritePath("/busycoder/accounts/(?<segment>.*)",
+                                        "/${segment}")
+                                .addResponseHeader("X-Response-Time", LocalDateTime.now().toString())
+                                .circuitBreaker(config -> config.setName("accountCircuitBreaker")
+                                        .setFallbackUri("forward:/contactSupport")
+                                        .addStatusCode("SERVICE_UNAVAILABLE")
+                                )
+                        )
+
                         .uri("lb://ACCOUNTS"))
                 .route(p -> p
                         .path("/busycoder/loans/**")
-                        .filters( f -> f.rewritePath("/busycoder/loans/(?<segment>.*)","/${segment}")
+                        .filters( f -> f.rewritePath("/busycoder/loans/(?<segment>.*)",
+                                        "/${segment}")
                                 .addResponseHeader("X-Response-Time", LocalDateTime.now().toString()))
                         .uri("lb://LOANS"))
                 .route(p -> p
                         .path("/busycoder/cards/**")
-                        .filters( f -> f.rewritePath("/busycoder/cards/(?<segment>.*)","/${segment}")
+                        .filters( f -> f.rewritePath("/busycoder/cards/(?<segment>.*)",
+                                        "/${segment}")
                                 .addResponseHeader("X-Response-Time", LocalDateTime.now().toString()))
                         .uri("lb://CARDS")).build();
     }

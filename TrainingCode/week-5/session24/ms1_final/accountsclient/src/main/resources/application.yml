@@ -1,0 +1,59 @@
+#spring.main.allow-bean-definition-overriding=true
+server:
+  port: 8089
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: accoutsclient-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring:
+          json:
+            trusted:
+              packages: "*"
+  cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: true
+  main:
+    allow-bean-definition-overriding: true
+  profiles:
+    active:
+      - "qa"
+  application:
+    name: accountsclient
+  jpa:
+    show-sql: true
+
+#this is a config of defualt circuit breaker...mycircuitdemo then also this default is used
+
+
+
+
+
+#Spring boot actuator: used to monitor many paramater about ur application
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      enabled: true
+  info:
+    env:
+      enabled: true
+info:
+  message: "welcome to accounts application default profile"
+  name: "raj default profile accounts"
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8070/eureka/

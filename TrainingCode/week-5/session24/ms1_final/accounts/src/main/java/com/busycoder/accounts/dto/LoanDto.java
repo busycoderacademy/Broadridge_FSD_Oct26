@@ -1,12 +1,14 @@
 package com.busycoder.accounts.dto;
 
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class LoanDto {
     private int loanId;
     private String mobile;

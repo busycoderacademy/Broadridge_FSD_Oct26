@@ -2,6 +2,15 @@
 server:
   port: 8080
 spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+  cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: true
   main:
     allow-bean-definition-overriding: true
   profiles:
@@ -11,6 +20,23 @@ spring:
     name: accounts
   jpa:
     show-sql: true
+
+#this is a config of defualt circuit breaker...mycircuitdemo then also this default is used
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        sliding-window-size: 10
+        permitted-number-of-calls-in-half-open-state: 2
+        automatic-transition-from-open-to-half-open-enabled: true
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 2s
+        max-wait-duration-in-half-open-state: 5s
+        #The wait-duration-in-open-state is the amount of time a circuit breaker remains open before switching to a half-open state
+
+
+
+
 
 #Spring boot actuator: used to monitor many paramater about ur application
 management:

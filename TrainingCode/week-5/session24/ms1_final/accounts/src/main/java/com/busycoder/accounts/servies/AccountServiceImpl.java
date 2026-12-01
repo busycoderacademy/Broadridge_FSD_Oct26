@@ -1,9 +1,6 @@
 package com.busycoder.accounts.servies;
 
-import com.busycoder.accounts.dto.AccountDto;
-import com.busycoder.accounts.dto.AccountInfoDto;
-import com.busycoder.accounts.dto.CardDto;
-import com.busycoder.accounts.dto.LoanDto;
+import com.busycoder.accounts.dto.*;
 import com.busycoder.accounts.entities.Account;
 import com.busycoder.accounts.exceptions.ResourceNotFoundException;
 import com.busycoder.accounts.proxy.CardServiceProxy;
@@ -14,6 +11,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -24,6 +22,7 @@ public class AccountServiceImpl implements AccountService{
     private final AccountRepo accountRepo;
     private final CardServiceProxy cardServiceProxy;
     private final LoanServiceProxy loanServiceProxy;
+    private final  AccountViewProducer accountViewProducer;
 
     @Override
     public List<AccountDto> getAll() {
@@ -60,6 +59,14 @@ public class AccountServiceImpl implements AccountService{
         accountInfoDto.setLoanDto(loanDto);
         accountInfoDto.setCardDto(cardDto);
 
+        AccountViewedEvent accountViewedEvent=AccountViewedEvent
+                .builder()
+                .accountNumber(getByMobile(mobile).getAccId())
+                .viewedTime(LocalDateTime.now())
+                .mobile(mobile)
+                .build();
+
+        accountViewProducer.publish(accountViewedEvent);
         return accountInfoDto;
     }
 

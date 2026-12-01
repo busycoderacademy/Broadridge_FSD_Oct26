@@ -1,0 +1,13 @@
+package com.busycoder.accounts;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class AccountsClientApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(AccountsClientApplication.class, args);
+	}
+
+}

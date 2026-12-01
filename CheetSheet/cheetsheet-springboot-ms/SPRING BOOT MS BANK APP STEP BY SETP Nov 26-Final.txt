@@ -1621,6 +1621,21 @@ public class FallbackController {
 }
 
 
+   @RequestMapping("/contactSupport")
+    public Mono<ResponseEntity<String>> contactSupport() {
+
+        System.out.println("**** FALLBACK INVOKED ****");
+
+        return Mono.just(
+            ResponseEntity
+                .status(HttpStatus.SERVICE_UNAVAILABLE)
+                .body(
+                    "Accounts Service is currently unavailable. " +
+                    "Please try again later."
+                )
+        );
+    }
+
 
 
 Implementing circuitBreaker pattern in the account microservice:
