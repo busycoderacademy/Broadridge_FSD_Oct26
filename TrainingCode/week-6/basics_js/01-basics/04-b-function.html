@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js dont support functoin overloading</title>
+</head>
+<body>
+    <script>
+        // function foo(){
+        //     console.log("this is fuction foo()")
+        // }
+        // function foo(a){
+        //     console.log("this is fuction foo(a) "+ a)
+        // }
+    
+     function addMany(a,b,c,d,e,f){
+		var i=1;
+		var sum=1;
+		document.write("argument length"+arguments.length+"<br/>");
+
+		while(i<arguments.length)
+		{
+			sum=sum+arguments[i];
+			i++;
+		}
+		document.write("sum of arguments"+sum);
+	}
+        addMany(4,5,7);
+    </script>
+</body>
+</html>

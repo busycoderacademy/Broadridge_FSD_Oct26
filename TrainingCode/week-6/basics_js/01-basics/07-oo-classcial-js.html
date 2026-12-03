@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>07-oo classical js</title>
+</head>
+
+<body>
+
+    <script>
+        //let vs var
+        // let ob={
+        //     name :"raj",
+        //     age : 50,
+        //     address: "delhi"
+        // }
+        // console.log(typeof ob);
+        // console.log(ob.name)
+
+        // Factory Function (Non-constructor Way)
+
+        // function createEmp(name, address, city, salary) {
+        //     var newObj = {};
+        //     newObj.name = name;
+        //     newObj.address = name;
+        //     newObj.city = name;
+        //     newObj.salary = name;
+        //     return newObj;
+        // }
+
+        // let e1=createEmp("raj",'delhi','delhi',7000);
+
+        //oo java c++ -> ES 6: constuction function *
+
+        // function Employee(name, address, city, salary) {
+        //     this.name = name;
+        //     this.address = address;
+        //     this.city = city;
+        //     this.salary = salary;
+
+        //     this.print=function(){
+        //         console.log(this.name)
+        //     }
+        // }
+
+        // let e1=new Employee("raj",'delhi','delhi',7000);// copy of print function
+        // let e2=new Employee("raj",'delhi','delhi',7000);//copy of print fuction
+        // console.log(e1.print==e2.print)
+       // e1.print();
+
+
+
+
+
+
+
+        //it will bind the method tho the protype of Employee fuction
+    //     function Employee(name, address, city, salary) {
+    //         this.name = name;
+    //         this.address = address;
+    //         this.city = city;
+    //         this.salary = salary;
+
+    //     }
+
+    //  // let attache the defination of the fucntion to the cookie cutter Employee.prototype
+    //     Employee.prototype.print=function(){
+    //         console.log(this.name)
+    //     }
+
+    //     let e1=new Employee("raj",'delhi','delhi',7000);// copy of print function
+    //     let e2=new Employee("raj",'delhi','delhi',7000);//copy of print fuction
+    //     console.log(e1.print==e2.print)
+        
+    //     // console.log(Employee.prototype.prototype)
+
+        //modern --> ES6 first modern verion of js ... es10+
+        // class Emp{
+        //     constructor(){
+        //         console.log('hello')
+        //     }
+        // }
+        // let e1=new Emp();
+        // console.log(typeof Emp);
+
+
+
+
+
+
+        // Employee.prototype.print =function(){
+        //         console.log(`the person details is ${this.name}`)
+        // }
+
+        //  let emp3 = new Employee("raja", "kn", "delhi", 5000);
+        //  let emp4 = new Employee("raja", "kn", "delhi", 5000);
+
+        // console.log(emp3);
+
+
+
+        // function Person(name, eid) {
+        //     this.name = name;
+        //     this.eid = eid;
+        // }
+
+        // Person.prototype.display = function () {
+        //     alert(this.name + "(" + this.eid + ")");
+        // }
+
+        // Person.prototype.change = function (name) {
+        //     this.name = name;
+        // }
+
+        // p = new Person("Ram", 100);
+        // p.display();
+        // p.change("Ramakrishna");
+        // p.display();
+
+    </script>
+</body>
+
+</html>

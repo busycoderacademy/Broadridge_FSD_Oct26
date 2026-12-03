@@ -1,0 +1,2 @@
+JSP views are stored under /WEB-INF/jsp so they cannot be requested directly.
+The Spring MVC controller returns the view names "register" and "success".
